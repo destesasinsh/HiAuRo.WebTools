@@ -66,12 +66,7 @@
       <div class="row">
         <button id="stop">停止等待</button>
       </div>
-      <p class="muted">配对 relay：</p>
-      <div class="row">
-        <input id="relay" value="https://qfs.121-40-159-61.sslip.io/qfs-relay" style="flex:1; min-width:260px;">
-        <button id="saveRelay">保存</button>
-      </div>
-      <p class="muted">如果 relay 收到的地址不是电脑可访问地址，可以手动填手机服务地址：</p>
+      <p class="muted">已知手机局域网地址时，可直接手动打开：</p>
       <div class="row">
         <input id="manual" placeholder="http://192.168.1.23:18080" style="flex:1; min-width:260px;">
         <button id="openManual">打开</button>
@@ -106,8 +101,9 @@
       el.textContent = msg;
       el.className = cls || 'muted';
     }
+    var RELAY = 'https://qfs.121-40-159-61.sslip.io/qfs-relay';
     function relayURL() {
-      return document.getElementById('relay').value.trim().replace(/\/$/, '');
+      return RELAY;
     }
     function apkURL() {
       return 'https://destesasinsh.github.io/HiAuRo.WebTools/downloads/quickfileshare-agent.apk';
@@ -214,21 +210,11 @@
     document.getElementById('regen').onclick = makeQR;
     document.getElementById('copyPair').onclick = function(){ navigator.clipboard.writeText(pair); log('已复制配对内容'); };
     document.getElementById('stop').onclick = function(){ stopWaiting('已停止等待'); };
-    document.getElementById('saveRelay').onclick = function(){ localStorage.setItem('qfsRelay', relayURL()); makeQR(); };
     document.getElementById('openManual').onclick = function(){
       var u = document.getElementById('manual').value.trim().replace(/\/$/, '');
       if (!u) return;
       location.href = u + '/?token=' + encodeURIComponent(token);
     };
-    var savedRelay = localStorage.getItem('qfsRelay');
-    if (savedRelay) {
-      savedRelay = savedRelay.trim().replace(/\/$/, '');
-      if (savedRelay === 'http://121.40.159.61/qfs-relay' || savedRelay === 'https://121.40.159.61/qfs-relay') {
-        savedRelay = 'https://qfs.121-40-159-61.sslip.io/qfs-relay';
-        localStorage.setItem('qfsRelay', savedRelay);
-      }
-      document.getElementById('relay').value = savedRelay;
-    }
     makeApkQR();
     makeQR();
   </script>
