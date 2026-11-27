@@ -42,10 +42,7 @@
       <h1>QuickFileShare</h1>
       <p class="muted">电脑端零安装入口。手机 App 点「扫一扫」扫描下面二维码。</p>
       <div class="cert-tip">
-        第一次使用需要先手动打开一次 <code>https://121.40.159.61/qfs-relay</code>，在浏览器里同意/继续访问自签名证书。完成后回到本页再扫码。
-        <div class="row" style="margin-top:10px">
-          <a class="download" href="https://121.40.159.61/qfs-relay" target="_blank" rel="noopener">打开 relay 证书确认页</a>
-        </div>
+        配对 relay：<code>https://qfs.121-40-159-61.sslip.io/qfs-relay</code>（Let's Encrypt 正式证书，浏览器直接信任，无需手动处理）。
       </div>
       <div class="qrbox"><div id="qrcode"></div></div>
       <div class="row">
@@ -76,7 +73,7 @@
       </div>
       <p class="muted">配对 relay：</p>
       <div class="row">
-        <input id="relay" value="https://121.40.159.61/qfs-relay" style="flex:1; min-width:260px;">
+        <input id="relay" value="https://qfs.121-40-159-61.sslip.io/qfs-relay" style="flex:1; min-width:260px;">
         <button id="saveRelay">保存</button>
       </div>
       <p class="muted">如果 relay 收到的地址不是电脑可访问地址，可以手动填手机服务地址：</p>
@@ -231,8 +228,8 @@
     var savedRelay = localStorage.getItem('qfsRelay');
     if (savedRelay) {
       savedRelay = savedRelay.trim().replace(/\/$/, '');
-      if (savedRelay === 'http://121.40.159.61/qfs-relay') {
-        savedRelay = 'https://121.40.159.61/qfs-relay';
+      if (savedRelay === 'http://121.40.159.61/qfs-relay' || savedRelay === 'https://121.40.159.61/qfs-relay') {
+        savedRelay = 'https://qfs.121-40-159-61.sslip.io/qfs-relay';
         localStorage.setItem('qfsRelay', savedRelay);
       }
       document.getElementById('relay').value = savedRelay;
